@@ -7,13 +7,39 @@ interface ScanAreaProps {
   onScanAreaClick?: () => void;
 }
 
+function ScannerIcon() {
+  return (
+    <svg
+      className="scan-icon-svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* Barcode scanner frame */}
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      {/* Barcode lines */}
+      <line x1="7" y1="8" x2="7" y2="16" />
+      <line x1="10" y1="8" x2="10" y2="16" />
+      <line x1="12" y1="8" x2="12" y2="16" />
+      <line x1="15" y1="8" x2="15" y2="16" />
+      <line x1="17" y1="8" x2="17" y2="16" />
+    </svg>
+  );
+}
+
 export function ScanArea({ isConnected, onScanAreaClick }: ScanAreaProps) {
   return (
     <div
       className={`scan-area cursor-pointer ${isConnected ? 'connected' : 'disconnected'}`}
       onClick={onScanAreaClick}
     >
-      <div className="scan-icon">📷</div>
+      <ScannerIcon />
 
       <div className="scan-title-container">
         <span className="scan-title">

@@ -9,11 +9,32 @@
   --header-height: 70px;
   --sidebar-width: 350px;
 
+  /* CJC Red Scale */
+  --cjc-red-50: #fef2f2;
+  --cjc-red-100: #fee2e2;
+  --cjc-red-200: #fecaca;
+  --cjc-red-500: #e21e26;
+  --cjc-red-600: #c91a21;
+  --cjc-red-700: #b91c1c;
+
+  /* Neutral Scale */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
   /* Additional colors */
   --success-green: #27ae60;
   --error-red: #e74c3c;
   --border-color: #e2e8f0;
   --input-bg: #f8fafc;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 @theme inline {
@@ -249,6 +270,90 @@ body {
   border-radius: 50%;
 }
 
+/* Button Disabled State */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button Loading State */
+.btn-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn-loading::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: 50%;
+  margin-top: -9px;
+  margin-left: -9px;
+  border: 2px solid white;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Focus States for Accessibility */
+.btn:focus-visible {
+  outline: 2px solid var(--cjc-red);
+  outline-offset: 2px;
+}
+
+.form-input:focus-visible {
+  outline: none;
+  border-color: var(--cjc-red);
+  box-shadow: 0 0 0 3px rgba(226, 30, 38, 0.15);
+}
+
+/* Form Error States */
+.form-input.error {
+  border-color: var(--error-red);
+  background-color: var(--cjc-red-50);
+}
+
+.form-input.error:focus {
+  border-color: var(--error-red);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+.form-error {
+  color: var(--error-red);
+  font-size: 0.75rem;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Shake Animation for Validation Failure */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
 /* Scan Area Styles */
 .scan-area {
   border: 2px dashed #dfe6e9;
@@ -295,26 +400,28 @@ body {
   justify-content: center;
   gap: 10px;
   margin-bottom: 20px;
-  padding: 8px 20px;
+  padding: 10px 24px;
   border-radius: 50px;
   background: #f0f0f0;
   width: fit-content;
+  transition: all 0.3s ease;
 }
 
 .scanner-status .status-dot {
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
+  transition: all 0.3s ease;
 }
 
 .scanner-status .status-dot.connected {
   background: var(--success-green);
-  box-shadow: 0 0 8px var(--success-green);
+  box-shadow: 0 0 8px var(--success-green), 0 0 12px rgba(39, 174, 96, 0.4);
 }
 
 .scanner-status .status-dot.disconnected {
   background: var(--error-red);
-  box-shadow: 0 0 8px var(--error-red);
+  box-shadow: 0 0 8px var(--error-red), 0 0 12px rgba(231, 76, 60, 0.4);
 }
 
 .scanner-status .status-text {
@@ -609,23 +716,158 @@ body {
 
   .profile-sidebar {
     width: 100%;
-    padding: 20px;
+    padding: 20px 15px;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
+    height: auto;
   }
 
   .avatar-container {
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
     margin-bottom: 0;
+    border-radius: 14px;
   }
 
-  .profile-info-block {
-    width: auto;
-    min-width: 150px;
+  .profile-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    margin-bottom: 10px;
+  }
+
+  .info-block {
     margin-bottom: 0;
+    min-width: 120px;
+  }
+
+  .info-block label {
+    font-size: 0.65rem;
+  }
+
+  .info-value {
+    font-size: 1rem;
+  }
+}
+
+/* Tablet breakpoint */
+@media (max-width: 768px) {
+  .login-main {
+    padding: 20px;
+  }
+
+  .scan-area {
+    padding: 20px;
+  }
+
+  .scan-title {
+    font-size: 1.4rem;
+  }
+
+  .scan-icon {
+    font-size: 3rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .signup-modal {
+    max-width: 95%;
+    margin: 10px;
+  }
+
+  .signup-modal-body {
+    padding: 20px 15px;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 60px;
+  }
+
+  .top-nav {
+    padding: 0 15px;
+  }
+
+  .logo-section img {
+    height: 35px;
+  }
+
+  .brand-text h1 {
+    font-size: 0.95rem;
+  }
+
+  .brand-text p {
+    font-size: 0.65rem;
+  }
+
+  .login-main {
+    padding: 15px;
+  }
+
+  .scan-area {
+    padding: 15px;
+  }
+
+  .scan-title {
+    font-size: 1.2rem;
+  }
+
+  .scan-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  .scanner-instructions {
+    padding: 15px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .modal-content {
+    margin: 10px;
+    max-height: calc(100vh - 20px);
+  }
+}
+
+/* Small mobile breakpoint */
+@media (max-width: 480px) {
+  .profile-sidebar {
+    padding: 15px 10px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .avatar-container {
+    width: 60px;
+    height: 60px;
+  }
+
+  .info-value {
+    font-size: 0.9rem;
+  }
+
+  .status-badge {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+
+  .scanner-status {
+    padding: 8px 16px;
+  }
+
+  .scanner-status .status-text {
+    font-size: 0.75rem;
   }
 }
 
@@ -641,8 +883,8 @@ body {
 
 /* Camera Preview */
 .camera-preview {
-  width: 150px;
-  height: 150px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid var(--border-color);
@@ -654,6 +896,13 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Profile picture section in signup modal */
+.signup-modal-body > form > .mb-6:first-child {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 /* OR Divider */
@@ -677,13 +926,13 @@ body {
 /* Signup Modal */
 .signup-modal {
   width: 100%;
-  max-width: 700px;
+  max-width: 720px;
 }
 
 .signup-modal-header {
   background-color: var(--cjc-red);
   color: white;
-  padding: 20px 25px;
+  padding: 18px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -695,7 +944,28 @@ body {
 }
 
 .signup-modal-body {
-  padding: 25px;
+  padding: 32px 36px 36px;
+}
+
+/* Form field spacing in signup modal */
+.signup-modal-body .mb-4 {
+  margin-bottom: 20px;
+}
+
+.signup-modal-body .mb-6 {
+  margin-bottom: 28px;
+}
+
+.signup-modal-body .form-grid {
+  gap: 20px;
+}
+
+.signup-modal-body .form-label {
+  margin-bottom: 8px;
+}
+
+.signup-modal-body .form-input {
+  padding: 12px 14px;
 }
 
 /* Admin Modal */
@@ -727,7 +997,7 @@ body {
 .checkbox-wrapper {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .checkbox-wrapper input[type="checkbox"] {
@@ -736,12 +1006,14 @@ body {
   accent-color: var(--cjc-red);
   cursor: pointer;
   margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .checkbox-wrapper label {
   font-size: 0.85rem;
   color: var(--text-muted);
   cursor: pointer;
+  line-height: 1.5;
 }
 
 .checkbox-wrapper a {
@@ -751,4 +1023,56 @@ body {
 
 .checkbox-wrapper a:hover {
   text-decoration: underline;
+}
+
+/* Submit button in signup modal */
+.signup-modal-body .btn-primary {
+  margin-top: 8px;
+}
+
+/* Modal Close Button */
+.modal-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  color: inherit;
+}
+
+.modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: scale(1.1);
+}
+
+.modal-close-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.modal-close-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Scanner Icon SVG */
+.scan-icon-svg {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 15px;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.scan-area.connected .scan-icon-svg {
+  color: var(--success-green);
+}
+
+.scan-area.disconnected .scan-icon-svg {
+  color: var(--error-red);
 }

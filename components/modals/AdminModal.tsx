@@ -8,6 +8,24 @@ interface AdminModalProps {
   onClose: () => void;
 }
 
+function CloseIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
+
 export function AdminModal({ isOpen, onClose }: AdminModalProps) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -28,10 +46,11 @@ export function AdminModal({ isOpen, onClose }: AdminModalProps) {
   return (
     <Modal isOpen={isOpen} onClose={handleClose} className="admin-modal">
       <button
-        className="absolute right-4 top-4 text-2xl text-text-muted hover:text-text-main"
+        className="modal-close-btn absolute right-4 top-4 text-text-muted hover:text-text-main"
         onClick={handleClose}
+        aria-label="Close modal"
       >
-        &times;
+        <CloseIcon />
       </button>
 
       <h2>Admin Sign In</h2>

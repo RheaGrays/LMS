@@ -10,6 +10,11 @@ interface SignupFormProps {
   onClose: () => void;
 }
 
+interface FormErrors {
+  terms?: string;
+  program?: string;
+}
+
 export function SignupForm({ onSubmit, onClose }: SignupFormProps) {
   const [studentId, setStudentId] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -22,8 +27,21 @@ export function SignupForm({ onSubmit, onClose }: SignupFormProps) {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [shakeField, setShakeField] = useState<string | null>(null);
 
   const programs = college ? collegePrograms[college] || [] : [];
+
+  const triggerShake = (field: string) => {
+    setShakeField(field);
+    setTimeout(() => setShakeField(null), 500);
+  };
+
+  const clearError = (field: keyof FormErrors) => {
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: undefined }));
+    }
+  };
 
   const handleCollegeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setCollege(e.target.value);
@@ -37,16 +55,24 @@ export function SignupForm({ onSubmit, onClose }: SignupFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const newErrors: FormErrors = {};
+
     if (!termsAccepted) {
-      alert('Please agree to the Terms and Conditions');
-      return;
+      newErrors.terms = 'Please agree to the Terms and Conditions';
+      triggerShake('terms');
     }
 
     if (!program) {
-      alert('Please select your program');
+      newErrors.program = 'Please select your program';
+      triggerShake('program');
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
       return;
     }
 
+    setErrors({});
     setIsSubmitting(true);
 
     const selectedProgram = programs.find(p => p.value === program);
@@ -166,14 +192,17 @@ export function SignupForm({ onSubmit, onClose }: SignupFormProps) {
 
       {/* Program and Year Level */}
       <div className="form-grid mb-4">
-        <div>
+        <div className={shakeField === 'program' ? 'shake' : ''}>
           <label className="form-label">
             Program <span className="required">*</span>
           </label>
           <select
-            className="form-input"
+            className={`form-input ${errors.program ? 'error' : ''}`}
             value={program}
-            onChange={(e) => setProgram(e.target.value)}
+            onChange={(e) => {
+              setProgram(e.target.value);
+              clearError('program');
+            }}
             disabled={!college}
             required
           >
@@ -186,6 +215,14 @@ export function SignupForm({ onSubmit, onClose }: SignupFormProps) {
               </option>
             ))}
           </select>
+          {errors.program && (
+            <span className="form-error">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+              {errors.program}
+            </span>
+          )}
         </div>
         <div>
           <label className="form-label">
@@ -208,24 +245,37 @@ export function SignupForm({ onSubmit, onClose }: SignupFormProps) {
       </div>
 
       {/* Terms and Conditions */}
-      <div className="checkbox-wrapper mb-6">
-        <input
-          type="checkbox"
-          id="terms"
-          checked={termsAccepted}
-          onChange={(e) => setTermsAccepted(e.target.checked)}
-          required
-        />
-        <label htmlFor="terms">
-          I agree to the <a href="#">Terms and Conditions</a> and{' '}
-          <a href="#">Privacy Policy</a>
-        </label>
+      <div className={`mb-6 ${shakeField === 'terms' ? 'shake' : ''}`}>
+        <div className="checkbox-wrapper">
+          <input
+            type="checkbox"
+            id="terms"
+            checked={termsAccepted}
+            onChange={(e) => {
+              setTermsAccepted(e.target.checked);
+              clearError('terms');
+            }}
+            required
+          />
+          <label htmlFor="terms">
+            I agree to the <a href="#">Terms and Conditions</a> and{' '}
+            <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+        {errors.terms && (
+          <span className="form-error mt-1">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+            {errors.terms}
+          </span>
+        )}
       </div>
 
       {/* Submit Button */}
       <button
         type="submit"
-        className="btn btn-primary h-12 w-full"
+        className={`btn btn-primary h-12 w-full ${isSubmitting ? 'btn-loading' : ''}`}
         disabled={isSubmitting}
       >
         {isSubmitting ? 'Registering...' : 'Register Student'}
