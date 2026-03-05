@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+:root {
+  /* CJC Design System */
+  --cjc-red: #e21e26;
+  --dark-bg: #1a1a1a;
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+  --header-height: 70px;
+  --sidebar-width: 350px;
+
+  /* CJC Red Scale */
+  --cjc-red-50: #fef2f2;
+  --cjc-red-100: #fee2e2;
+  --cjc-red-200: #fecaca;
+  --cjc-red-500: #e21e26;
+  --cjc-red-600: #c91a21;
+  --cjc-red-700: #b91c1c;
+
+  /* Neutral Scale */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  /* Additional colors */
+  --success-green: #27ae60;
+  --error-red: #e74c3c;
+  --border-color: #e2e8f0;
+  --input-bg: #f8fafc;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* ── Dashboard Design Tokens ── */
+  --background: #f1f5f9;
+  --surface: #f1f5f9;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #e21e26;
+
+  --primary: #e21e26;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+
+  --muted: #f8fafc;
+  --muted-foreground: #94a3b8;
+
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+
+  --success: #22c55e;
+  --success-foreground: #ffffff;
+  --error: #ef4444;
+  --error-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-foreground: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+
+  --nav-height: 64px;
+  --sidebar-collapsed-width: 64px;
+  --sidebar-expanded-width: 240px;
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-nav: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-elevated: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+}
+
+@theme inline {
+  --color-cjc-red: var(--cjc-red);
+  --color-dark-bg: var(--dark-bg);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-success-green: var(--success-green);
+  --color-error-red: var(--error-red);
+  --font-sans: 'Inter', sans-serif;
+
+  /* Dashboard tokens exposed to Tailwind */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-nav: var(--shadow-nav);
+  --shadow-elevated: var(--shadow-elevated);
+
+  /* Typography */
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-caption: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Transitions */
+  --transition-standard: all 0.2s ease;
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow: auto;
+}
+
+/* Utility classes for dashboard */
+.transition-standard { transition: var(--transition-standard); }
+.font-heading { font-family: var(--font-heading); }
+.font-body { font-family: var(--font-body); }
+.font-caption { font-family: var(--font-caption); }
+
+/* Shimmer loading animation */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Typing Animation */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--cjc-red) }
+}
+.typing-animation {
+  overflow: hidden;
+  border-right: 3px solid var(--cjc-red);
+  white-space: nowrap;
+  animation: typing 3s steps(25, end), blink-caret 0.75s step-end infinite;
+  width: fit-content;
+  font-size: 1.5rem;
+}
+
+/* Modal Animations */
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: #c4c4c4; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+/* Form Elements */
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--input-bg);
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--cjc-red);
+  box-shadow: 0 0 0 3px rgba(226, 30, 38, 0.1);
+}
+.form-input::placeholder { color: #a0aec0; }
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.form-label .required { color: var(--cjc-red); margin-left: 2px; }
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+.btn-primary { background-color: var(--cjc-red); color: white; }
+.btn-primary:hover {
+  background-color: #c91a21;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(226, 30, 38, 0.3);
+}
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1.5px solid var(--border-color);
+}
+.btn-secondary:hover { background-color: #f8fafc; border-color: #cbd5e1; }
+.btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn:disabled:hover { transform: none; box-shadow: none; }
+.btn:focus-visible { outline: 2px solid var(--cjc-red); outline-offset: 2px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+.shake { animation: shake 0.5s ease-in-out; }
+
+/* Form Error States */
+.form-input.error { border-color: var(--error-red); background-color: var(--cjc-red-50); }
+.form-error { color: var(--error-red); font-size: 0.75rem; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+
+/* Form Grid */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+.form-grid .full-width { grid-column: 1 / -1; }
+
+/* Checkbox */
+.checkbox-wrapper { display: flex; align-items: flex-start; gap: 12px; }
+.checkbox-wrapper input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--cjc-red); cursor: pointer; margin-top: 2px; flex-shrink: 0; }
+.checkbox-wrapper label { font-size: 0.85rem; color: var(--text-muted); cursor: pointer; line-height: 1.5; }
+.checkbox-wrapper a { color: var(--cjc-red); text-decoration: none; }
+.checkbox-wrapper a:hover { text-decoration: underline; }
+
+/* Modal Close Button */
+.modal-close-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  border: none; background: transparent; cursor: pointer;
+  border-radius: 6px; transition: all 0.2s ease; color: inherit;
+}
+.modal-close-btn:hover { background: rgba(0, 0, 0, 0.1); transform: scale(1.1); }
+.modal-close-btn svg { width: 20px; height: 20px; }
+
+/* Admin Modal */
+.admin-modal { width: 100%; max-width: 380px; padding: 30px; }
+.admin-modal h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 25px; text-align: center; }
+
+/* Signup Modal */
+.signup-modal { width: 100%; max-width: 720px; }
+.signup-modal-header {
+  background-color: var(--cjc-red); color: white;
+  padding: 18px 28px; display: flex; align-items: center; justify-content: space-between;
+}
+.signup-modal-header h2 { font-size: 1.2rem; font-weight: 700; }
+.signup-modal-body { padding: 32px 36px 36px; }
+.signup-modal-body .mb-4 { margin-bottom: 20px; }
+.signup-modal-body .mb-6 { margin-bottom: 28px; }
+.signup-modal-body .form-grid { gap: 20px; }
+.signup-modal-body .form-label { margin-bottom: 8px; }
+.signup-modal-body .form-input { padding: 12px 14px; }
+.signup-modal-body .btn-primary { margin-top: 8px; }
+.signup-modal-body > form > .mb-6:first-child {
+  padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-color);
+}
+
+/* Camera Preview */
+.camera-preview { width: 130px; height: 130px; border-radius: 50%; overflow: hidden; border: 3px solid var(--border-color); background-color: #f0f0f0; }
+.camera-preview video, .camera-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Responsive */
+@media (max-width: 1024px) { :root { --sidebar-width: 300px; } }
+@media (max-width: 768px) {
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .signup-modal { max-width: 95%; margin: 10px; }
+  .signup-modal-body { padding: 20px 15px; }
+}
+@media (max-width: 640px) {
+  :root { --header-height: 60px; }
+  .btn { padding: 8px 16px; font-size: 0.85rem; }
+  .modal-content { margin: 10px; max-height: calc(100vh - 20px); }
+}
