@@ -1,68 +1,62 @@
 'use client';
 
 import { useState } from 'react';
-import Icon from '@/src/components/ui/AppIcon';
+import Icon from '@/components/ui/AppIcon';
 
-interface Department {
+interface AcademicTerm {
   id: string;
-  code: string;
   name: string;
-  college: string;
-  studentCount: number;
-  active: boolean;
+  startDate: string;
+  endDate: string;
+  status: 'active' | 'upcoming' | 'completed';
+  enrolledStudents: number;
 }
 
-const initialDepts: Department[] = [
-  { id: 'D001', code: 'BSCS', name: 'BS Computer Science', college: 'College of Engineering & Technology', studentCount: 412, active: true },
-  { id: 'D002', code: 'BSED', name: 'BS Education', college: 'College of Education', studentCount: 387, active: true },
-  { id: 'D003', code: 'BSBA', name: 'BS Business Administration', college: 'College of Business', studentCount: 521, active: true },
-  { id: 'D004', code: 'BSN', name: 'BS Nursing', college: 'College of Health Sciences', studentCount: 298, active: true },
-  { id: 'D005', code: 'BSIT', name: 'BS Information Technology', college: 'College of Engineering & Technology', studentCount: 356, active: true },
-  { id: 'D006', code: 'BSPSYCH', name: 'BS Psychology', college: 'College of Arts & Sciences', studentCount: 243, active: false },
-  { id: 'D007', code: 'BSACCT', name: 'BS Accountancy', college: 'College of Business', studentCount: 189, active: true },
-  { id: 'D008', code: 'BSCRIM', name: 'BS Criminology', college: 'College of Criminal Justice', studentCount: 334, active: true },
+const initialTerms: AcademicTerm[] = [
+  { id: 'T001', name: '1st Semester AY 2025-2026', startDate: '08/12/2025', endDate: '12/19/2025', status: 'active', enrolledStudents: 2340 },
+  { id: 'T002', name: '2nd Semester AY 2025-2026', startDate: '01/12/2026', endDate: '05/22/2026', status: 'upcoming', enrolledStudents: 0 },
+  { id: 'T003', name: '1st Semester AY 2024-2025', startDate: '08/14/2024', endDate: '12/20/2024', status: 'completed', enrolledStudents: 2198 },
+  { id: 'T004', name: '2nd Semester AY 2024-2025', startDate: '01/13/2025', endDate: '05/23/2025', status: 'completed', enrolledStudents: 2210 },
+  { id: 'T005', name: 'Summer 2025', startDate: '06/02/2025', endDate: '07/25/2025', status: 'completed', enrolledStudents: 412 },
 ];
 
-const PAGE_SIZE = 5;
+const STATUS_BADGE: Record<string, string> = {
+  active: 'bg-emerald-50 text-emerald-600 border border-emerald-100',
+  upcoming: 'bg-sky-50 text-sky-600 border border-sky-100',
+  completed: 'bg-gray-50 text-gray-400 border border-gray-100',
+};
 
-export default function DepartmentsTab() {
-  const [depts, setDepts] = useState<Department[]>(initialDepts);
+export default function AcademicTermsTab() {
+  const [terms, setTerms] = useState<AcademicTerm[]>(initialTerms);
   const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
   const [showModal, setShowModal] = useState(false);
-  const [editingDept, setEditingDept] = useState<Department | null>(null);
-  const [form, setForm] = useState({ code: '', name: '', college: '', active: true });
+  const [editingTerm, setEditingTerm] = useState<AcademicTerm | null>(null);
+  const [form, setForm] = useState({ name: '', startDate: '', endDate: '', status: 'upcoming' as AcademicTerm['status'] });
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  const filtered = depts.filter(
-    (d) =>
-      d.name.toLowerCase().includes(search.toLowerCase()) ||
-      d.code.toLowerCase().includes(search.toLowerCase()) ||
-      d.college.toLowerCase().includes(search.toLowerCase())
+  const filtered = terms.filter((t) =>
+    t.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
-  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-
   const openAdd = () => {
-    setEditingDept(null);
-    setForm({ code: '', name: '', college: '', active: true });
+    setEditingTerm(null);
+    setForm({ name: '', startDate: '', endDate: '', status: 'upcoming' });
     setShowModal(true);
   };
 
-  const openEdit = (dept: Department) => {
-    setEditingDept(dept);
-    setForm({ code: dept.code, name: dept.name, college: dept.college, active: dept.active });
+  const openEdit = (term: AcademicTerm) => {
+    setEditingTerm(term);
+    setForm({ name: term.name, startDate: term.startDate, endDate: term.endDate, status: term.status });
     setShowModal(true);
   };
 
   const handleSave = () => {
-    if (!form.code || !form.name || !form.college) return;
-    if (editingDept) {
-      setDepts((prev) => prev.map((d) => d.id === editingDept.id ? { ...d, ...form } : d));
+    if (!form.name || !form.startDate || !form.endDate) return;
+    if (editingTerm) {
+      setTerms((prev) => prev.map((t) => t.id === editingTerm.id ? { ...t, ...form } : t));
     } else {
-      setDepts((prev) => [
-        { id: `D${String(prev.length + 1).padStart(3, '0')}`, ...form, studentCount: 0 },
+      setTerms((prev) => [
+        { id: `T${String(prev.length + 1).padStart(3, '0')}`, ...form, enrolledStudents: 0 },
         ...prev,
       ]);
     }
@@ -70,7 +64,7 @@ export default function DepartmentsTab() {
   };
 
   const handleDelete = (id: string) => {
-    setDepts((prev) => prev.filter((d) => d.id !== id));
+    setTerms((prev) => prev.filter((t) => t.id !== id));
     setDeleteId(null);
   };
 
@@ -82,9 +76,9 @@ export default function DepartmentsTab() {
           <Icon name="MagnifyingGlassIcon" size={14} variant="outline" className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
-            placeholder="Search departments..."
+            placeholder="Search academic terms..."
             value={search}
-            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-8 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 transition-all"
           />
         </div>
@@ -93,7 +87,7 @@ export default function DepartmentsTab() {
           className="flex items-center gap-1.5 px-4 py-2 bg-red-600 text-white rounded-lg text-xs font-semibold hover:bg-red-700 transition-colors"
         >
           <Icon name="PlusIcon" size={14} variant="outline" />
-          Add Department
+          Add Term
         </button>
       </div>
 
@@ -102,40 +96,36 @@ export default function DepartmentsTab() {
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-100">
             <tr>
-              {['Code', 'Department Name', 'College', 'Students', 'Status', 'Actions'].map((h) => (
+              {['Term Name', 'Start Date', 'End Date', 'Students', 'Status', 'Actions'].map((h) => (
                 <th key={h} className="px-4 py-3 text-left text-[11px] font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-50">
-            {paginated.map((dept) => (
-              <tr key={dept.id} className="hover:bg-gray-50/70 transition-colors">
-                <td className="px-4 py-3 font-mono text-xs font-bold text-red-600">{dept.code}</td>
-                <td className="px-4 py-3 text-sm font-semibold text-gray-800">{dept.name}</td>
-                <td className="px-4 py-3 text-xs text-gray-500">{dept.college}</td>
-                <td className="px-4 py-3 text-sm font-semibold text-gray-700 tabular-nums">{dept.studentCount.toLocaleString()}</td>
+            {filtered.map((term) => (
+              <tr key={term.id} className="hover:bg-gray-50/70 transition-colors">
+                <td className="px-4 py-3 text-sm font-semibold text-gray-800">{term.name}</td>
+                <td className="px-4 py-3 text-xs font-mono text-gray-500">{term.startDate}</td>
+                <td className="px-4 py-3 text-xs font-mono text-gray-500">{term.endDate}</td>
+                <td className="px-4 py-3 text-sm font-semibold text-gray-700 tabular-nums">{term.enrolledStudents.toLocaleString()}</td>
                 <td className="px-4 py-3">
-                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-md ${
-                    dept.active
-                      ? 'bg-emerald-50 text-emerald-600 border border-emerald-100'
-                      : 'bg-gray-50 text-gray-400 border border-gray-100'
-                  }`}>
-                    {dept.active ? 'Active' : 'Inactive'}
+                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-md capitalize ${STATUS_BADGE[term.status]}`}>
+                    {term.status}
                   </span>
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-1">
                     <button
-                      onClick={() => openEdit(dept)}
+                      onClick={() => openEdit(term)}
                       className="p-1.5 rounded-md hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"
-                      aria-label="Edit department"
+                      aria-label="Edit term"
                     >
                       <Icon name="PencilSquareIcon" size={14} variant="outline" />
                     </button>
                     <button
-                      onClick={() => setDeleteId(dept.id)}
+                      onClick={() => setDeleteId(term.id)}
                       className="p-1.5 rounded-md hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"
-                      aria-label="Delete department"
+                      aria-label="Delete term"
                     >
                       <Icon name="TrashIcon" size={14} variant="outline" />
                     </button>
@@ -143,89 +133,69 @@ export default function DepartmentsTab() {
                 </td>
               </tr>
             ))}
-            {paginated.length === 0 && (
+            {filtered.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-10 text-center text-sm text-gray-400">No departments found.</td>
+                <td colSpan={6} className="px-4 py-10 text-center text-sm text-gray-400">No terms found.</td>
               </tr>
             )}
           </tbody>
         </table>
       </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between mt-3">
-          <span className="text-[11px] text-gray-400">
-            Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
-          </span>
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
-              className="w-7 h-7 flex items-center justify-center rounded-md border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-40 transition-colors"
-            >
-              <Icon name="ChevronLeftIcon" size={12} variant="outline" />
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <button
-                key={p}
-                onClick={() => setPage(p)}
-                className={`w-7 h-7 flex items-center justify-center rounded-md border text-xs font-semibold transition-colors ${
-                  p === page
-                    ? 'bg-red-600 text-white border-red-600'
-                    : 'border-gray-200 text-gray-500 hover:bg-gray-50'
-                }`}
-              >
-                {p}
-              </button>
-            ))}
-            <button
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
-              className="w-7 h-7 flex items-center justify-center rounded-md border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-40 transition-colors"
-            >
-              <Icon name="ChevronRightIcon" size={12} variant="outline" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* Add/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-xl border border-gray-100 w-full max-w-md">
             <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-              <h4 className="text-sm font-bold text-gray-800">{editingDept ? 'Edit Department' : 'Add Department'}</h4>
+              <h4 className="text-sm font-bold text-gray-800">{editingTerm ? 'Edit Term' : 'Add Academic Term'}</h4>
               <button onClick={() => setShowModal(false)} className="p-1 rounded-md hover:bg-gray-100 text-gray-400">
                 <Icon name="XMarkIcon" size={16} variant="outline" />
               </button>
             </div>
             <div className="px-6 py-4 space-y-4">
-              {[
-                { label: 'Department Code', key: 'code', placeholder: 'e.g. BSCS' },
-                { label: 'Department Name', key: 'name', placeholder: 'e.g. BS Computer Science' },
-                { label: 'College', key: 'college', placeholder: 'e.g. College of Engineering' },
-              ].map((field) => (
-                <div key={field.key}>
-                  <label className="text-[11px] font-semibold text-gray-500 block mb-1.5">{field.label}</label>
+              <div>
+                <label className="text-[11px] font-semibold text-gray-500 block mb-1.5">Term Name</label>
+                <input
+                  type="text"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 transition-all"
+                  placeholder="e.g. 1st Semester AY 2026-2027"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[11px] font-semibold text-gray-500 block mb-1.5">Start Date</label>
                   <input
                     type="text"
-                    value={form[field.key as keyof typeof form] as string}
-                    onChange={(e) => setForm({ ...form, [field.key]: e.target.value })}
+                    value={form.startDate}
+                    onChange={(e) => setForm({ ...form, startDate: e.target.value })}
                     className="w-full px-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 transition-all"
-                    placeholder={field.placeholder}
+                    placeholder="MM/DD/YYYY"
                   />
                 </div>
-              ))}
-              <div className="flex items-center gap-2.5">
-                <input
-                  type="checkbox"
-                  id="deptActive"
-                  checked={form.active}
-                  onChange={(e) => setForm({ ...form, active: e.target.checked })}
-                  className="w-4 h-4 accent-red-600 rounded"
-                />
-                <label htmlFor="deptActive" className="text-sm text-gray-700 font-medium">Active Department</label>
+                <div>
+                  <label className="text-[11px] font-semibold text-gray-500 block mb-1.5">End Date</label>
+                  <input
+                    type="text"
+                    value={form.endDate}
+                    onChange={(e) => setForm({ ...form, endDate: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 transition-all"
+                    placeholder="MM/DD/YYYY"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="text-[11px] font-semibold text-gray-500 block mb-1.5">Status</label>
+                <select
+                  value={form.status}
+                  onChange={(e) => setForm({ ...form, status: e.target.value as AcademicTerm['status'] })}
+                  className="w-full px-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 transition-all"
+                >
+                  <option value="upcoming">Upcoming</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                </select>
               </div>
             </div>
             <div className="px-6 py-4 border-t border-gray-100 flex justify-end gap-2">
@@ -240,7 +210,7 @@ export default function DepartmentsTab() {
       {deleteId && (
         <div className="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-xl border border-gray-100 w-full max-w-sm p-6">
-            <h4 className="text-sm font-bold text-gray-800 mb-1.5">Delete Department?</h4>
+            <h4 className="text-sm font-bold text-gray-800 mb-1.5">Delete Term?</h4>
             <p className="text-sm text-gray-400 mb-5">This action cannot be undone.</p>
             <div className="flex justify-end gap-2">
               <button onClick={() => setDeleteId(null)} className="px-4 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors">Cancel</button>

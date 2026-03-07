@@ -1,13 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import AdminSidebar from '@/src/components/common/AdminSidebar';
+import AdminSidebar from '@/components/common/AdminSidebar';
 import MetricsSummaryPanel from './MetricsSummaryPanel';
 import PeakHourChart from './PeakHourChart';
 import DailyAttendanceChart from './DailyAttendanceChart';
 import DepartmentDistributionChart from './DepartmentDistributionChart';
 import TopEntriesTable from './TopEntriesTable';
-import Icon from '@/src/components/ui/AppIcon';
+import Icon from '@/components/ui/AppIcon';
 
 const DATE_PRESETS = ['Today', 'This Week', 'This Month', 'Last Month', 'Custom'];
 const DEPARTMENTS = ['All Departments', 'BSCS', 'BSED', 'BSBA', 'BSN', 'BSIT', 'BSPSYCH'];

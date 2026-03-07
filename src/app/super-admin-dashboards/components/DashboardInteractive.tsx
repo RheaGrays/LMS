@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import AdminSidebar from '@/src/components/common/AdminSidebar';
-import OccupancyWidget from '@/src/components/common/OccupancyWidget';
+import AdminSidebar from '@/components/common/AdminSidebar';
+import OccupancyWidget from '@/components/common/OccupancyWidget';
 import MetricCards from './MetricCards';
 import ManagementTabs from './ManagementTabs';
 import AnalyticsWidgets from './AnalyticsWidgets';
-import Icon from '@/src/components/ui/AppIcon';
+import Icon from '@/components/ui/AppIcon';
 
 interface ActivityEntry {
   id: string;

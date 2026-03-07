@@ -1,7 +1,7 @@
 'use client';
 
-import AppImage from '@/src/components/ui/AppImage';
-import Icon from '@/src/components/ui/AppIcon';
+import AppImage from '@/components/ui/AppImage';
+import Icon from '@/components/ui/AppIcon';
 
 export type FeedbackType = 'success' | 'denied' | 'idle';
 

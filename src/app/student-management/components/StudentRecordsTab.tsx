@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import AdminSidebar from '@/src/components/common/AdminSidebar';
-import Icon from '@/src/components/ui/AppIcon';
+import AdminSidebar from '@/components/common/AdminSidebar';
+import Icon from '@/components/ui/AppIcon';
 
 // ── Types ────────────────────────────────────────────────────────
 interface Student {

@@ -5,7 +5,7 @@ import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
 } from "recharts";
-import Icon from "@/src/components/ui/AppIcon";
+import Icon from "@/components/ui/AppIcon";
 
 interface DeptData {
   name: string;

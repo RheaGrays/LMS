@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Icon from '@/src/components/ui/AppIcon';
+import Icon from '@/components/ui/AppIcon';
 
 interface NavItem {
   label: string;
@@ -25,7 +25,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard',      path: '/super-admin-dashboards',   icon: 'Squares2X2Icon',      roles: ['super_admin', 'librarian'], tooltip: 'System overview',   group: 'main' },
   { label: 'Analytics',      path: '/analytics-dashboard',      icon: 'ChartBarIcon',         roles: ['super_admin', 'librarian'], tooltip: 'Usage analytics',  group: 'main' },
   { label: 'Reports',        path: '/admin-reports',            icon: 'DocumentChartBarIcon', roles: ['super_admin'],              tooltip: 'Generate reports', group: 'main' },
-  { label: 'Students',       path: '/student-management',   icon: 'UserGroupIcon',        roles: ['super_admin', 'librarian'], tooltip: 'Student records',  group: 'management', badge: '2,740' },
+  { label: 'Students',       path: '/student-management',       icon: 'UserGroupIcon',        roles: ['super_admin', 'librarian'], tooltip: 'Student records',  group: 'management', badge: '2,740' },
   { label: 'Scanner Status', path: '/kiosk-scanner-interface',  icon: 'QrCodeIcon',           roles: ['super_admin', 'librarian'], tooltip: 'Kiosk scanner',    group: 'management' },
 ];
 
@@ -55,9 +55,9 @@ export default function AdminSidebar({ isCollapsed = false, onCollapsedChange, u
         title={collapsed ? item.label : undefined}
         aria-current={active ? 'page' : undefined}
         className={`
-          relative flex items-center gap-3 px-6 py-2.5 rounded-lg text-sm transition-all group
+          relative flex items-center gap-3 px-4 py-3 rounded-lg text-sm transition-all group
           ${active ? 'bg-red-50 text-red-700 font-semibold' : 'text-gray-500 hover:bg-gray-100 hover:text-gray-800 font-medium'}
-          ${collapsed ? 'justify-center px-5' : ''}
+          ${collapsed ? 'justify-center px-3' : ''}
         `}
       >
         {active && !collapsed && (
@@ -73,7 +73,7 @@ export default function AdminSidebar({ isCollapsed = false, onCollapsedChange, u
           <>
             <span className="flex-1 truncate">{item.label}</span>
             {item.badge && (
-              <span className="text-xs font-bold bg-red-100 text-red-600 px-5 py-0.5 rounded-full">
+              <span className="text-xs font-bold bg-red-100 text-red-600 px-2 py-0.5 rounded-full">
                 {item.badge}
               </span>
             )}
@@ -113,25 +113,25 @@ export default function AdminSidebar({ isCollapsed = false, onCollapsedChange, u
       </div>
 
       {/* Nav groups */}
-      <nav className="flex-1 px-6 py-5 space-y-5 overflow-y-auto">
+      <nav className="flex-1 px-3 py-5 space-y-6 overflow-y-auto">
         <div>
-          {!collapsed && <p className="text-xs font-extrabold text-gray-400 uppercase tracking-widest px-6 mb-2">Main</p>}
-          <div className="space-y-3">
+          {!collapsed && <p className="text-xs font-extrabold text-gray-400 uppercase tracking-widest px-4 mb-2">Main</p>}
+          <div className="space-y-1">
             {mainItems.map(item => <NavLink key={item.label} item={item} />)}
           </div>
         </div>
         <div>
-          {!collapsed && <p className="text-xs font-extrabold text-gray-400 uppercase tracking-widest px-6 mb-2">Management</p>}
-          <div className="space-y-3">
+          {!collapsed && <p className="text-xs font-extrabold text-gray-400 uppercase tracking-widest px-4 mb-2">Management</p>}
+          <div className="space-y-1">
             {mgmtItems.map(item => <NavLink key={item.label} item={item} />)}
           </div>
         </div>
       </nav>
 
       {/* User + sign out */}
-      <div className="flex-shrink-0 px-6 py-4 border-t border-gray-100 space-y-3">
+      <div className="flex-shrink-0 px-3 py-4 border-t border-gray-100 space-y-1">
         {!collapsed ? (
-          <div className="flex items-center gap-3 px-6 py-2.5 rounded-lg">
+          <div className="flex items-center gap-3 px-4 py-3 rounded-lg">
             <div className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0">
               <span className="text-white font-bold text-xs">SA</span>
             </div>
@@ -148,7 +148,7 @@ export default function AdminSidebar({ isCollapsed = false, onCollapsedChange, u
           </div>
         )}
         <button
-          className={`flex items-center gap-2.5 w-full px-6 py-2.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all text-sm ${collapsed ? 'justify-center' : ''}`}
+          className={`flex items-center gap-2.5 w-full px-4 py-3 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all text-sm ${collapsed ? 'justify-center' : ''}`}
         >
           <Icon name="ArrowRightOnRectangleIcon" size={16} variant="outline" />
           {!collapsed && <span>Sign Out</span>}

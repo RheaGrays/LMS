@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import AdminSidebar from '@/src/components/common/AdminSidebar';
-import Icon from '@/src/components/ui/AppIcon';
+import AdminSidebar from '@/components/common/AdminSidebar';
+import Icon from '@/components/ui/AppIcon';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, Legend,

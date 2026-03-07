@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Icon from '@/src/components/ui/AppIcon';
+import Icon from '@/components/ui/AppIcon';
 
 interface OccupancyWidgetProps {
   maxCapacity?: number;

@@ -1,4 +1,4 @@
-import Icon from '@/src/components/ui/AppIcon';
+import Icon from '@/components/ui/AppIcon';
 
 interface MetricCard {
   label: string;

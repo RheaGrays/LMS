@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import Icon from '@/src/components/ui/AppIcon';
+import Icon from '@/components/ui/AppIcon';
 import KioskHeader from './KioskHeader';
 import ScannerViewfinder from './ScannerViewFinder';
 import ManualEntryForm from './KioskManualEntry';
@@ -188,7 +188,7 @@ export default function KioskInteractive() {
 
       {/* Offline banner */}
       {!isOnline && (
-        <div className="relative z-10 flex items-center justify-center gap-2 px-4 py-2.5 bg-amber-500 text-white text-sm font-semibold">
+        <div className="relative z-10 flex items-center justify-center gap-2 px-6 py-3 bg-amber-500 text-white text-sm font-semibold">
           <Icon name="SignalSlashIcon" size={16} variant="outline" />
           <span>Offline Mode — {pendingSync} transaction{pendingSync !== 1 ? 's' : ''} queued for sync</span>
         </div>
@@ -198,14 +198,14 @@ export default function KioskInteractive() {
       <main className="relative z-10 flex-1 flex flex-col lg:flex-row min-h-0 w-full">
 
         {/* LEFT: Scanner / Controls */}
-      <div className="w-full lg:w-3/5 flex flex-col gap-4 p-5 lg:p-6 overflow-y-auto">
+        <div className="w-full lg:w-3/5 flex flex-col gap-5 p-6 lg:p-8 overflow-y-auto">
 
           {/* Toolbar */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
               <button
                 onClick={handleToggleManual}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all shadow ${
+                className={`flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold transition-all shadow-sm ${
                   manualMode
                     ? 'bg-white text-gray-900 hover:bg-gray-100'
                     : 'bg-white/20 text-white border border-white/30 hover:bg-white/30 backdrop-blur-sm'
@@ -217,7 +217,7 @@ export default function KioskInteractive() {
               {feedback.type !== 'idle' && (
                 <button
                   onClick={handleReset}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/20 text-white border border-white/30 text-sm font-medium hover:bg-white/30 backdrop-blur-sm transition-all"
+                  className="flex items-center gap-2 px-5 py-3 rounded-lg bg-white/20 text-white border border-white/30 text-sm font-semibold hover:bg-white/30 backdrop-blur-sm transition-all"
                 >
                   <Icon name="ArrowPathIcon" size={16} variant="outline" />
                   <span>Reset</span>
@@ -226,7 +226,7 @@ export default function KioskInteractive() {
             </div>
             <button
               onClick={() => setShowRecentEntries((p) => !p)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-lg bg-white/20 text-white border border-white/30 text-sm font-medium hover:bg-white/30 backdrop-blur-sm transition-all"
+              className="flex items-center gap-2 px-4 py-3 rounded-lg bg-white/20 text-white border border-white/30 text-sm font-semibold hover:bg-white/30 backdrop-blur-sm transition-all"
             >
               <Icon name="ClockIcon" size={16} variant="outline" />
               <span className="hidden sm:inline">Recent ({recentEntries.length})</span>
@@ -250,7 +250,7 @@ export default function KioskInteractive() {
                 <span className="text-white/70 text-xs font-semibold uppercase tracking-widest">Manual Entry</span>
                 <div className="flex-1 h-px bg-white/30" />
               </div>
-              <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-white/50 p-6 shadow-lg">
+              <div className="bg-white/90 backdrop-blur-sm rounded-2xl border border-white/50 p-8 shadow-lg">
                 <ManualEntryForm onSubmit={processStudentId} isProcessing={isProcessing} />
               </div>
             </>
@@ -263,22 +263,22 @@ export default function KioskInteractive() {
             </div>
           )}
 
-          {/* Stats — now with actual numbers and better visual */}
-          <div className="grid grid-cols-2 gap-3 mt-auto">
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 p-5 text-center shadow">
-              <p className="text-4xl font-mono font-bold text-emerald-400 leading-none">
+          {/* Stats */}
+          <div className="grid grid-cols-2 gap-4 mt-auto">
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 p-6 text-center shadow">
+              <p className="text-5xl font-mono font-bold text-emerald-400 leading-none">
                 {approvedCount}
               </p>
-              <div className="flex items-center justify-center gap-1.5 mt-2">
+              <div className="flex items-center justify-center gap-2 mt-3">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <p className="text-sm text-white/70 font-medium">Approved Today</p>
               </div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 p-5 text-center shadow">
-              <p className="text-4xl font-mono font-bold text-red-400 leading-none">
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 p-6 text-center shadow">
+              <p className="text-5xl font-mono font-bold text-red-400 leading-none">
                 {deniedCount}
               </p>
-              <div className="flex items-center justify-center gap-1.5 mt-2">
+              <div className="flex items-center justify-center gap-2 mt-3">
                 <span className="w-2 h-2 rounded-full bg-red-400" />
                 <p className="text-sm text-white/70 font-medium">Denied Today</p>
               </div>
@@ -286,49 +286,49 @@ export default function KioskInteractive() {
           </div>
         </div>
 
-        {/* RIGHT: Student info panel — dark charcoal with red accents instead of solid red */}
+        {/* RIGHT: Student info panel */}
         <div className="w-full lg:w-2/5 flex-shrink-0 flex flex-col overflow-y-auto"
           style={{ background: 'linear-gradient(180deg, #1a0505 0%, #220808 60%, #1a0505 100%)' }}
         >
           {/* Red top accent stripe */}
           <div className="h-1 w-full bg-gradient-to-r from-red-700 via-red-500 to-red-700 flex-shrink-0" />
 
-          <div className="flex flex-col gap-4 p-6 flex-1">
+          <div className="flex flex-col gap-5 p-8 flex-1">
             <FeedbackCard feedback={feedback} />
 
             {/* Occupancy */}
-            <div className="rounded-xl p-4 border border-red-900/60 bg-black/30">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-7 h-7 rounded-lg bg-red-900/50 flex items-center justify-center">
-                  <Icon name="UsersIcon" size={15} variant="outline" className="text-red-400" />
+            <div className="rounded-xl p-5 border border-red-900/60 bg-black/30">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-8 rounded-lg bg-red-900/50 flex items-center justify-center">
+                  <Icon name="UsersIcon" size={16} variant="outline" className="text-red-400" />
                 </div>
-                <h3 className="text-xs font-bold text-red-300/80 uppercase tracking-widest">Live Occupancy</h3>
+                <h3 className="text-sm font-bold text-red-300/80 uppercase tracking-widest">Live Occupancy</h3>
               </div>
-              <div className="flex items-end gap-2 mb-3">
-                <span className="text-4xl font-mono font-bold text-white leading-none">87</span>
-                <span className="text-red-300/60 text-base mb-1">/ 200</span>
-                <span className="ml-auto text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <div className="flex items-end gap-3 mb-4">
+                <span className="text-5xl font-mono font-bold text-white leading-none">87</span>
+                <span className="text-red-300/60 text-lg mb-1">/ 200</span>
+                <span className="ml-auto text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                   Available
                 </span>
               </div>
-              <div className="w-full h-2 bg-red-950 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-red-950 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full transition-all duration-700"
                   style={{ width: '43.5%' }}
                 />
               </div>
-              <p className="text-xs text-red-300/40 mt-1.5 text-right">43% capacity</p>
+              <p className="text-xs text-red-300/40 mt-2 text-right">43% capacity</p>
             </div>
 
             {/* Pending sync */}
             {pendingSync > 0 && (
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-amber-950/40 border border-amber-700/30">
-                <div className="w-8 h-8 rounded-lg bg-amber-900/40 flex items-center justify-center flex-shrink-0">
-                  <Icon name="CloudArrowUpIcon" size={16} variant="outline" className="text-amber-400" />
+              <div className="flex items-center gap-4 px-5 py-4 rounded-xl bg-amber-950/40 border border-amber-700/30">
+                <div className="w-10 h-10 rounded-lg bg-amber-900/40 flex items-center justify-center flex-shrink-0">
+                  <Icon name="CloudArrowUpIcon" size={18} variant="outline" className="text-amber-400" />
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-amber-300">{pendingSync} Pending Sync</p>
-                  <p className="text-xs text-amber-400/60 mt-0.5">Will sync when connection is restored</p>
+                  <p className="text-xs text-amber-400/60 mt-1">Will sync when connection is restored</p>
                 </div>
               </div>
             )}
