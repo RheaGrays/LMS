@@ -76,61 +76,77 @@ export default function DepartmentsTab() {
 
   return (
     <div>
-      <div className="flex flex-col sm:flex-row gap-3 mb-4">
+      {/* Search + Add */}
+      <div className="flex flex-col sm:flex-row gap-2.5 mb-4">
         <div className="relative flex-1">
-          <Icon name="MagnifyingGlassIcon" size={16} variant="outline" className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" />
+          <Icon name="MagnifyingGlassIcon" size={14} variant="outline" className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
             placeholder="Search departments..."
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className="w-full pl-9 pr-4 py-2 text-sm bg-input border border-border rounded-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
+            className="w-full pl-8 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 transition-all"
           />
         </div>
         <button
           onClick={openAdd}
-          className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-secondary transition-standard"
+          className="flex items-center gap-1.5 px-4 py-2 bg-red-600 text-white rounded-lg text-xs font-semibold hover:bg-red-700 transition-colors"
         >
-          <Icon name="PlusIcon" size={16} variant="outline" />
+          <Icon name="PlusIcon" size={14} variant="outline" />
           Add Department
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-md border border-border">
+      {/* Table */}
+      <div className="overflow-x-auto rounded-lg border border-gray-100">
         <table className="w-full text-sm">
-          <thead className="bg-muted">
+          <thead className="bg-gray-50 border-b border-gray-100">
             <tr>
               {['Code', 'Department Name', 'College', 'Students', 'Status', 'Actions'].map((h) => (
-                <th key={h} className="px-4 py-3 text-left font-caption text-xs text-text-secondary uppercase tracking-wider whitespace-nowrap">{h}</th>
+                <th key={h} className="px-4 py-3 text-left text-[11px] font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border bg-card">
+          <tbody className="divide-y divide-gray-50">
             {paginated.map((dept) => (
-              <tr key={dept.id} className="hover:bg-muted/50 transition-standard">
-                <td className="px-4 py-3 font-mono text-xs text-primary font-semibold">{dept.code}</td>
-                <td className="px-4 py-3 font-body text-text-primary font-medium">{dept.name}</td>
-                <td className="px-4 py-3 font-caption text-xs text-text-secondary">{dept.college}</td>
-                <td className="px-4 py-3 font-mono text-text-primary">{dept.studentCount.toLocaleString()}</td>
+              <tr key={dept.id} className="hover:bg-gray-50/70 transition-colors">
+                <td className="px-4 py-3 font-mono text-xs font-bold text-red-600">{dept.code}</td>
+                <td className="px-4 py-3 text-sm font-semibold text-gray-800">{dept.name}</td>
+                <td className="px-4 py-3 text-xs text-gray-500">{dept.college}</td>
+                <td className="px-4 py-3 text-sm font-semibold text-gray-700 tabular-nums">{dept.studentCount.toLocaleString()}</td>
                 <td className="px-4 py-3">
-                  <span className={`font-caption text-xs px-2 py-1 rounded-sm ${dept.active ? 'bg-success/10 text-success' : 'bg-muted text-text-secondary'}`}>
+                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-md ${
+                    dept.active
+                      ? 'bg-emerald-50 text-emerald-600 border border-emerald-100'
+                      : 'bg-gray-50 text-gray-400 border border-gray-100'
+                  }`}>
                     {dept.active ? 'Active' : 'Inactive'}
                   </span>
                 </td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <button onClick={() => openEdit(dept)} className="p-1.5 rounded hover:bg-primary/10 text-text-secondary hover:text-primary transition-standard" aria-label="Edit department">
-                      <Icon name="PencilSquareIcon" size={15} variant="outline" />
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => openEdit(dept)}
+                      className="p-1.5 rounded-md hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"
+                      aria-label="Edit department"
+                    >
+                      <Icon name="PencilSquareIcon" size={14} variant="outline" />
                     </button>
-                    <button onClick={() => setDeleteId(dept.id)} className="p-1.5 rounded hover:bg-error/10 text-text-secondary hover:text-error transition-standard" aria-label="Delete department">
-                      <Icon name="TrashIcon" size={15} variant="outline" />
+                    <button
+                      onClick={() => setDeleteId(dept.id)}
+                      className="p-1.5 rounded-md hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors"
+                      aria-label="Delete department"
+                    >
+                      <Icon name="TrashIcon" size={14} variant="outline" />
                     </button>
                   </div>
                 </td>
               </tr>
             ))}
             {paginated.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-text-secondary font-caption text-sm">No departments found.</td></tr>
+              <tr>
+                <td colSpan={6} className="px-4 py-10 text-center text-sm text-gray-400">No departments found.</td>
+              </tr>
             )}
           </tbody>
         </table>
@@ -139,23 +155,25 @@ export default function DepartmentsTab() {
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex items-center justify-between mt-3">
-          <span className="font-caption text-xs text-text-secondary">
+          <span className="text-[11px] text-gray-400">
             Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length}
           </span>
           <div className="flex items-center gap-1">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="w-8 h-8 flex items-center justify-center rounded border border-border text-text-secondary hover:bg-muted disabled:opacity-40 transition-standard"
+              className="w-7 h-7 flex items-center justify-center rounded-md border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-40 transition-colors"
             >
-              <Icon name="ChevronLeftIcon" size={14} variant="outline" />
+              <Icon name="ChevronLeftIcon" size={12} variant="outline" />
             </button>
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
               <button
                 key={p}
                 onClick={() => setPage(p)}
-                className={`w-8 h-8 flex items-center justify-center rounded border text-xs font-medium transition-standard ${
-                  p === page ? 'bg-primary text-primary-foreground border-primary' : 'border-border text-text-secondary hover:bg-muted'
+                className={`w-7 h-7 flex items-center justify-center rounded-md border text-xs font-semibold transition-colors ${
+                  p === page
+                    ? 'bg-red-600 text-white border-red-600'
+                    : 'border-gray-200 text-gray-500 hover:bg-gray-50'
                 }`}
               >
                 {p}
@@ -164,56 +182,69 @@ export default function DepartmentsTab() {
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="w-8 h-8 flex items-center justify-center rounded border border-border text-text-secondary hover:bg-muted disabled:opacity-40 transition-standard"
+              className="w-7 h-7 flex items-center justify-center rounded-md border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-40 transition-colors"
             >
-              <Icon name="ChevronRightIcon" size={14} variant="outline" />
+              <Icon name="ChevronRightIcon" size={12} variant="outline" />
             </button>
           </div>
         </div>
       )}
 
-      {/* Modal */}
+      {/* Add/Edit Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-foreground/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-card rounded-lg shadow-modal border border-border w-full max-w-md">
-            <div className="px-6 py-4 border-b border-border flex items-center justify-between">
-              <h4 className="font-heading font-semibold text-text-primary">{editingDept ? 'Edit Department' : 'Add Department'}</h4>
-              <button onClick={() => setShowModal(false)} className="p-1 rounded hover:bg-muted text-text-secondary"><Icon name="XMarkIcon" size={18} variant="outline" /></button>
+        <div className="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl shadow-xl border border-gray-100 w-full max-w-md">
+            <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+              <h4 className="text-sm font-bold text-gray-800">{editingDept ? 'Edit Department' : 'Add Department'}</h4>
+              <button onClick={() => setShowModal(false)} className="p-1 rounded-md hover:bg-gray-100 text-gray-400">
+                <Icon name="XMarkIcon" size={16} variant="outline" />
+              </button>
             </div>
             <div className="px-6 py-4 space-y-4">
-              <div>
-                <label className="font-caption text-xs text-text-secondary block mb-1">Department Code</label>
-                <input type="text" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} className="w-full px-3 py-2 text-sm bg-input border border-border rounded-md text-text-primary focus:outline-none focus:ring-2 focus:ring-ring" placeholder="e.g. BSCS" />
-              </div>
-              <div>
-                <label className="font-caption text-xs text-text-secondary block mb-1">Department Name</label>
-                <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2 text-sm bg-input border border-border rounded-md text-text-primary focus:outline-none focus:ring-2 focus:ring-ring" placeholder="e.g. BS Computer Science" />
-              </div>
-              <div>
-                <label className="font-caption text-xs text-text-secondary block mb-1">College</label>
-                <input type="text" value={form.college} onChange={(e) => setForm({ ...form, college: e.target.value })} className="w-full px-3 py-2 text-sm bg-input border border-border rounded-md text-text-primary focus:outline-none focus:ring-2 focus:ring-ring" placeholder="e.g. College of Engineering" />
-              </div>
-              <div className="flex items-center gap-3">
-                <input type="checkbox" id="deptActive" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="w-4 h-4 accent-primary" />
-                <label htmlFor="deptActive" className="font-caption text-sm text-text-primary">Active Department</label>
+              {[
+                { label: 'Department Code', key: 'code', placeholder: 'e.g. BSCS' },
+                { label: 'Department Name', key: 'name', placeholder: 'e.g. BS Computer Science' },
+                { label: 'College', key: 'college', placeholder: 'e.g. College of Engineering' },
+              ].map((field) => (
+                <div key={field.key}>
+                  <label className="text-[11px] font-semibold text-gray-500 block mb-1.5">{field.label}</label>
+                  <input
+                    type="text"
+                    value={form[field.key as keyof typeof form] as string}
+                    onChange={(e) => setForm({ ...form, [field.key]: e.target.value })}
+                    className="w-full px-3 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 transition-all"
+                    placeholder={field.placeholder}
+                  />
+                </div>
+              ))}
+              <div className="flex items-center gap-2.5">
+                <input
+                  type="checkbox"
+                  id="deptActive"
+                  checked={form.active}
+                  onChange={(e) => setForm({ ...form, active: e.target.checked })}
+                  className="w-4 h-4 accent-red-600 rounded"
+                />
+                <label htmlFor="deptActive" className="text-sm text-gray-700 font-medium">Active Department</label>
               </div>
             </div>
-            <div className="px-6 py-4 border-t border-border flex justify-end gap-3">
-              <button onClick={() => setShowModal(false)} className="px-4 py-2 text-sm rounded-md border border-border text-text-secondary hover:bg-muted transition-standard">Cancel</button>
-              <button onClick={handleSave} className="px-4 py-2 text-sm rounded-md bg-primary text-primary-foreground hover:bg-secondary transition-standard">Save</button>
+            <div className="px-6 py-4 border-t border-gray-100 flex justify-end gap-2">
+              <button onClick={() => setShowModal(false)} className="px-4 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors">Cancel</button>
+              <button onClick={handleSave} className="px-4 py-2 text-xs font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors">Save</button>
             </div>
           </div>
         </div>
       )}
 
+      {/* Delete Confirm */}
       {deleteId && (
-        <div className="fixed inset-0 bg-foreground/40 z-50 flex items-center justify-center p-4">
-          <div className="bg-card rounded-lg shadow-modal border border-border w-full max-w-sm p-6">
-            <h4 className="font-heading font-semibold text-text-primary mb-2">Delete Department?</h4>
-            <p className="font-body text-sm text-text-secondary mb-5">This action cannot be undone.</p>
-            <div className="flex justify-end gap-3">
-              <button onClick={() => setDeleteId(null)} className="px-4 py-2 text-sm rounded-md border border-border text-text-secondary hover:bg-muted transition-standard">Cancel</button>
-              <button onClick={() => handleDelete(deleteId)} className="px-4 py-2 text-sm rounded-md bg-error text-error-foreground hover:opacity-90 transition-standard">Delete</button>
+        <div className="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl shadow-xl border border-gray-100 w-full max-w-sm p-6">
+            <h4 className="text-sm font-bold text-gray-800 mb-1.5">Delete Department?</h4>
+            <p className="text-sm text-gray-400 mb-5">This action cannot be undone.</p>
+            <div className="flex justify-end gap-2">
+              <button onClick={() => setDeleteId(null)} className="px-4 py-2 text-xs font-semibold rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition-colors">Cancel</button>
+              <button onClick={() => handleDelete(deleteId)} className="px-4 py-2 text-xs font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors">Delete</button>
             </div>
           </div>
         </div>

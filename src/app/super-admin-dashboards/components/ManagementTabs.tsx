@@ -17,17 +17,19 @@ export default function ManagementTabs() {
   const [activeTab, setActiveTab] = useState<TabId>('terms');
 
   return (
-    <div className="bg-card border border-border rounded-lg shadow-card overflow-hidden">
-      <div className="border-b border-border px-5 pt-4">
-        <h3 className="font-heading font-semibold text-text-primary text-lg mb-3">Data Management</h3>
-        <div className="flex gap-1 overflow-x-auto">
+    <div className="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+      {/* Tab header */}
+      <div className="border-b border-gray-100 px-5 pt-4">
+        <h3 className="text-sm font-bold text-gray-800 mb-3">Data Management</h3>
+        <div className="flex gap-0.5 overflow-x-auto">
           {TABS.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 text-sm font-medium rounded-t-md whitespace-nowrap transition-standard border-b-2 -mb-px ${
+              className={`px-4 py-2 text-xs font-semibold rounded-t-md whitespace-nowrap transition-all border-b-2 -mb-px ${
                 activeTab === tab.id
-                  ? 'border-primary text-primary bg-primary/5' :'border-transparent text-text-secondary hover:text-text-primary hover:bg-muted'
+                  ? 'border-red-500 text-red-600 bg-red-50/60'
+                  : 'border-transparent text-gray-400 hover:text-gray-600 hover:bg-gray-50'
               }`}
             >
               {tab.label}
@@ -35,6 +37,8 @@ export default function ManagementTabs() {
           ))}
         </div>
       </div>
+
+      {/* Tab content */}
       <div className="p-5">
         {activeTab === 'terms' && <AcademicTermsTab />}
         {activeTab === 'departments' && <DepartmentsTab />}

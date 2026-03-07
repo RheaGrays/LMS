@@ -136,13 +136,12 @@ export default function ScannerViewfinder({ onScan, isProcessing, isActive }: Sc
 
   return (
     <div className={`w-full rounded-2xl border-2 border-dashed backdrop-blur-sm overflow-hidden transition-all ${
-      isScanning ? 'border-green-400/60 bg-black/30' : 'border-white/40 bg-black/20'
+      isScanning ? 'border-green-400/60 bg-black/30' : 'border-white/30 bg-black/20'
     }`}>
 
-      {/* Body */}
       <div className="p-5 flex flex-col items-center gap-4 relative">
 
-        {/* ── X toggle button (top-right) ── */}
+        {/* Camera toggle button (top-right) */}
         <button
           onClick={isScanning ? stopScanner : startScanning}
           disabled={scannerState === 'requesting' || !isActive}
@@ -162,9 +161,9 @@ export default function ScannerViewfinder({ onScan, isProcessing, isActive }: Sc
           )}
         </button>
 
-        {/* ── Status icon + title ── */}
-        <div className="flex flex-col items-center gap-2 text-center pt-2">
-          <div className={`w-16 h-16 rounded-full flex items-center justify-center border transition-all ${
+        {/* Status icon + title */}
+        <div className="flex flex-col items-center gap-3 text-center pt-2">
+          <div className={`w-16 h-16 rounded-full flex items-center justify-center border-2 transition-all ${
             isScanning
               ? 'bg-green-500/20 border-green-400/50'
               : scannerState === 'error'
@@ -175,7 +174,7 @@ export default function ScannerViewfinder({ onScan, isProcessing, isActive }: Sc
               name="QrCodeIcon"
               size={32}
               variant="outline"
-              className={isScanning ? 'text-green-400' : scannerState === 'error' ? 'text-red-400' : 'text-white/60'}
+              className={isScanning ? 'text-green-400' : scannerState === 'error' ? 'text-red-400' : 'text-white/50'}
             />
           </div>
 
@@ -185,7 +184,7 @@ export default function ScannerViewfinder({ onScan, isProcessing, isActive }: Sc
                scannerState === 'requesting' ? 'Starting Camera...' :
                scannerState === 'error'      ? 'Camera Error' : 'Not Ready to Scan'}
             </p>
-            <p className="text-sm text-white/60 mt-0.5">
+            <p className="text-sm text-white/50 mt-0.5">
               {scannerState === 'scanning'   ? 'Barcode scanner is active' :
                scannerState === 'requesting' ? 'Please allow camera permission...' :
                scannerState === 'error'      ? 'Could not access camera' : 'No camera active'}
@@ -193,62 +192,65 @@ export default function ScannerViewfinder({ onScan, isProcessing, isActive }: Sc
           </div>
         </div>
 
-        {/* ── Status pill ── */}
+        {/* Status pill */}
         <div className={`flex items-center gap-2 px-5 py-2 rounded-full border transition-all ${
           isScanning
-            ? 'bg-green-50/10 border-green-400/30'
-            : 'bg-white/10 border-white/20'
+            ? 'bg-green-500/10 border-green-400/30'
+            : 'bg-white/5 border-white/15'
         }`}>
-          <span className={`w-3 h-3 rounded-full flex-shrink-0 ${
+          <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${
             isScanning ? 'bg-green-500 animate-pulse' : 'bg-red-500'
           }`} />
-          <span className={`text-sm font-medium ${isScanning ? 'text-green-300' : 'text-white/70'}`}>
+          <span className={`text-sm font-semibold ${isScanning ? 'text-green-300' : 'text-white/60'}`}>
             {isScanning ? 'Scanner Connected' : 'Scanner Disconnected'}
           </span>
         </div>
 
-        {/* ── REQUESTING spinner ── */}
+        {/* REQUESTING spinner */}
         {scannerState === 'requesting' && (
-          <div className="flex flex-col items-center gap-2 py-2 text-center">
+          <div className="flex flex-col items-center gap-2 py-2">
             <div className="w-10 h-10 rounded-full border-4 border-yellow-400 border-t-transparent animate-spin" />
-            <p className="text-white/60 text-xs">Allow camera access in your browser</p>
+            <p className="text-white/50 text-xs">Allow camera access in your browser</p>
           </div>
         )}
 
-        {/* ── ERROR message ── */}
+        {/* ERROR message */}
         {scannerState === 'error' && (
-          <div className="w-full bg-red-900/40 border border-red-400/30 rounded-xl p-4">
+          <div className="w-full bg-red-950/60 border border-red-500/30 rounded-xl p-4">
             <div className="flex items-start gap-3">
               <Icon name="ExclamationTriangleIcon" size={18} variant="solid" className="text-red-400 flex-shrink-0 mt-0.5" />
-              <p className="text-xs text-red-300 leading-relaxed">{errorMsg}</p>
+              <p className="text-sm text-red-300 leading-relaxed">{errorMsg}</p>
             </div>
           </div>
         )}
 
-        {/* ── IDLE: instructions card ── */}
+        {/* IDLE: styled instructions card */}
         {scannerState === 'idle' && (
-          <div className="w-full bg-white/95 rounded-xl border border-gray-200 p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Icon name="ExclamationTriangleIcon" size={16} variant="solid" className="text-red-500 flex-shrink-0" />
-              <h4 className="font-bold text-red-600 text-sm">Camera Not Started</h4>
+          <div className="w-full rounded-xl overflow-hidden border border-red-900/40">
+            {/* Colored header bar */}
+            <div className="flex items-center gap-2.5 px-4 py-2.5 bg-red-950/70 border-b border-red-900/40">
+              <Icon name="ExclamationTriangleIcon" size={15} variant="solid" className="text-red-400 flex-shrink-0" />
+              <h4 className="font-bold text-red-300 text-sm">Camera Not Started</h4>
             </div>
-            <ul className="space-y-1.5 mb-3">
-              {[
-                'Click the camera icon (top-right) to start scanning',
-                'Allow camera permission when prompted by the browser',
-                'Point your QR code or barcode at the camera',
-                'Hold steady — it will scan automatically',
-              ].map((tip, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs text-gray-600">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
-                  {tip}
-                </li>
-              ))}
-            </ul>
+            <div className="bg-black/30 px-4 py-3">
+              <ul className="space-y-2">
+                {[
+                  'Click the camera icon (top-right) to start scanning',
+                  'Allow camera permission when prompted by the browser',
+                  'Point your QR code or barcode at the camera',
+                  'Hold steady — it will scan automatically',
+                ].map((tip, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-white/60">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-500/60 flex-shrink-0" />
+                    {tip}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         )}
 
-        {/* ── SCANNING: live video feed ── */}
+        {/* SCANNING: live video feed */}
         {isScanning && (
           <div className="relative w-full rounded-xl overflow-hidden border border-green-500/40 shadow-lg shadow-green-500/10">
             {/* Corner brackets */}
@@ -278,29 +280,25 @@ export default function ScannerViewfinder({ onScan, isProcessing, isActive }: Sc
           </div>
         )}
 
-        {/* ── Last scanned result ── */}
+        {/* Last scanned result */}
         {lastScanned && (
-          <div className="w-full bg-green-500/15 border border-green-400/30 rounded-lg px-3 py-2 flex items-center gap-2">
+          <div className="w-full bg-green-500/10 border border-green-400/20 rounded-lg px-3 py-2 flex items-center gap-2">
             <Icon name="CheckCircleIcon" size={14} variant="solid" className="text-green-400 flex-shrink-0" />
-            <p className="text-xs text-green-200 font-mono truncate">Last scanned: {lastScanned}</p>
+            <p className="text-xs text-green-300/80 font-mono truncate">Last scanned: {lastScanned}</p>
           </div>
         )}
 
         {/* Hidden canvas for jsQR fallback */}
         <canvas ref={canvasRef} className="hidden" />
 
-        {/* ── Demo scan button ── */}
+        {/* Demo scan — demoted to a subtle secondary button */}
         <button
           onClick={handleDemoScan}
           disabled={isProcessing}
-          className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-            isScanning
-              ? 'bg-green-600 hover:bg-green-700'
-              : 'bg-red-600 hover:bg-red-700'
-          }`}
+          className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-white/50 text-xs font-medium border border-white/10 bg-white/5 hover:bg-white/10 hover:text-white/70 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
         >
-          <Icon name="QrCodeIcon" size={16} variant="solid" />
-          {isScanning ? 'Demo Scan' : 'Demo Scan (Override)'}
+          <Icon name="QrCodeIcon" size={13} variant="outline" />
+          Demo Scan
         </button>
       </div>
     </div>
